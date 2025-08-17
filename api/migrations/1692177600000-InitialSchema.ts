@@ -441,9 +441,9 @@ export class InitialSchema1692177600000 implements MigrationInterface {
     // Insert sample users (using bcrypt hashed passwords: 'password123')
     await queryRunner.query(`
       INSERT INTO \`users\` (\`email\`, \`passwordHash\`, \`airportId\`) VALUES
-      ('admin@lax.com', '$2b$10$rQ8K8O.2YQxrjxE7WJ1I5eVJx9hB.Qf3N5vL6mG8sT2aZ4pR7wE3x', 1),
-      ('operator@jfk.com', '$2b$10$sR9L9P.3ZRyskxF8XK2J6fWKy0iC.Rg4O6wM7nH9tU3bA5qS8xF4y', 2),
-      ('viewer@fra.com', '$2b$10$tS0M0Q.4ASztlxG9YL3K7gXLz1jD.Sh5P7xN8oI0uV4cB6rT9yG5z', 3)
+      ('admin@lax.com', '$2a$12$xUMl21Ayt1mzs2WszLP.XeSrArkSRzmvnJV7G2Sq/Y3.6j4dGisN6', 1),
+      ('operator@jfk.com', '$2a$12$xUMl21Ayt1mzs2WszLP.XeSrArkSRzmvnJV7G2Sq/Y3.6j4dGisN6', 2),
+      ('viewer@fra.com', '$2a$12$xUMl21Ayt1mzs2WszLP.XeSrArkSRzmvnJV7G2Sq/Y3.6j4dGisN6', 3)
     `);
 
     // Link users with roles
