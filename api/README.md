@@ -200,15 +200,15 @@ The application will be available at:
 ### Authentication
 
 ```bash
-# Login
-POST /auth/login
+# Login (Password2020!)
+POST /auth/login 
 Content-Type: application/json
 {
   "email": "admin@fids.com",
   "password": "admin123"
 }
 
-# Get current user profile
+# Get current user profile 
 GET /auth/me
 Authorization: Bearer <your-jwt-token>
 ```

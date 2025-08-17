@@ -70,7 +70,7 @@ export class InitialSchema1692177600000 implements MigrationInterface {
         \`name\` varchar(255) NOT NULL,
         \`layout\` varchar(255) NOT NULL DEFAULT 'default',
         \`theme\` enum('day', 'night') NOT NULL DEFAULT 'day',
-        \`rotationLanguages\` text NOT NULL DEFAULT 'es,en',
+        \`rotationLanguages\` text NOT NULL,
         \`rotationIntervalSec\` int NOT NULL DEFAULT 30,
         \`filters\` json NULL,
         \`mode\` enum('arrivals', 'departures', 'all') NOT NULL DEFAULT 'all',
@@ -376,10 +376,10 @@ export class InitialSchema1692177600000 implements MigrationInterface {
 
     // Insert sample screen profiles
     await queryRunner.query(`
-      INSERT INTO \`screen_profiles\` (\`name\`, \`layout\`, \`theme\`, \`mode\`) VALUES
-      ('Default Departures', 'grid', 'day', 'departures'),
-      ('Default Arrivals', 'list', 'day', 'arrivals'),
-      ('Night Display', 'minimal', 'night', 'all')
+      INSERT INTO \`screen_profiles\` (\`name\`, \`layout\`, \`theme\`, \`mode\`, \`rotationLanguages\`) VALUES
+      ('Default Departures', 'grid', 'day', 'departures', 'es,en'),
+      ('Default Arrivals', 'list', 'day', 'arrivals', 'es,en'),
+      ('Night Display', 'minimal', 'night', 'all', 'es,en')
     `);
 
     // Insert sample translation cache entries

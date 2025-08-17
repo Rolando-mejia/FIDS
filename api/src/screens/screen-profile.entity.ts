@@ -19,7 +19,6 @@ export class ScreenProfile extends BaseEntity {
 
   @Column({
     type: 'simple-array',
-    default: 'es,en',
   })
   rotationLanguages: Language[];
 
